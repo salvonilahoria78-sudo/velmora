@@ -1,0 +1,21 @@
+import express from "express";
+import {forgotPassword, resetPassword} from "../controller/forgotPassword.js";
+
+
+import {
+    registerUser,
+    loginUser,
+    verifyEmailOTP,
+    resendEmailOTP
+} from "../controller/user.js";
+
+const router = express.Router();
+
+router.post("/register", registerUser);
+router.post("/login", loginUser);
+router.post("/verify-email", verifyEmailOTP);
+router.post("/resend-otp", resendEmailOTP);
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password/:token", resetPassword);
+
+export default router;
