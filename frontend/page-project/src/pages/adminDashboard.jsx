@@ -12,13 +12,12 @@ import AddFAQ from "./admin/adminfaq/addfaq";
 
 import ProductsPage from "./admin/adminproduct/page";
 import AddProduct from "./admin/adminproduct/addproduct";
-import PolicyList from "./admin/AdminPolicy/policylist";
+import PolicyList from "./admin/AdminPolicy/PolicyList.jsx";
 import DashboardOverview from "../components/admin/DashboardOverview";
 import AdminSettings from "../components/admin/AdminSettings";
 import AdminOrders from "./admin/adminorder/page";
 import AdminCustomers from "./admin/admincustomer/page";
 
-import PolicyList from "./admin/AdminPolicy/policylist";
 
 import DiscountPage from "./admin/admindiscount/page";
 import AddDiscount from "./admin/admindiscount/adddiscount";
