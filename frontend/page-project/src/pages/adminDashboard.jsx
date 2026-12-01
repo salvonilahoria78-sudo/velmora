@@ -19,7 +19,6 @@ import AdminOrders from "./admin/adminorder/page";
 import AdminCustomers from "./admin/admincustomer/page";
 
 import PolicyList from "./admin/AdminPolicy/policylist";
-import AddPolicy from "./admin/AdminPolicy/addpolicy";
 
 import DiscountPage from "./admin/admindiscount/page";
 import AddDiscount from "./admin/admindiscount/adddiscount";
@@ -36,13 +35,13 @@ import { toast } from "react-toastify";
 import axios from "axios";
 
 
-const api = import.meta.env.VITE_API_URL;
+
 
 function AdminDashboard() {
-  
+
     const navigate = useNavigate();
     const location = useLocation();
-
+    const api = import.meta.env.VITE_API_URL;
     const [activePage, setActivePage] = useState("Dashboard");
 
     const [editingCategory, setEditingCategory] = useState(null);
@@ -136,7 +135,7 @@ function AdminDashboard() {
     // Categories fetch karna
     const fetchCategories = async () => {
         try {
-const { data } = await axios.get(`${api}/api/categories`);
+            const { data } = await axios.get(`${api}/api/categories`);
             setCategories(getList(data, "categories"));
         } catch (error) {
             console.error("Failed to fetch categories:", error);
@@ -145,16 +144,16 @@ const { data } = await axios.get(`${api}/api/categories`);
     };
 
     // Products fetch karna
-   const fetchProducts = async () => {
-    try {
-        const { data } = await axios.get(`${api}/api/products`);
+    const fetchProducts = async () => {
+        try {
+            const { data } = await axios.get(`${api}/api/products`);
 
-        setProducts(getList(data, "products"));
-    } catch (error) {
-        console.error("Failed to fetch products:", error);
-        toast.error("Failed to load products.");
-    }
-};
+            setProducts(getList(data, "products"));
+        } catch (error) {
+            console.error("Failed to fetch products:", error);
+            toast.error("Failed to load products.");
+        }
+    };
 
     useEffect(() => {
         fetchCategories();
@@ -301,22 +300,22 @@ const { data } = await axios.get(`${api}/api/categories`);
             );
         }
         // Combos
-if (activePage === "Combos") {
-    return (
-        <ComboPage
-            onAddCombo={() => setActivePage("AddCombo")}
-        />
-    );
-}
+        if (activePage === "Combos") {
+            return (
+                <ComboPage
+                    onAddCombo={() => setActivePage("AddCombo")}
+                />
+            );
+        }
 
-if (activePage === "AddCombo") {
-    return (
-        <AdminCombos
-            onCancel={() => setActivePage("Combos")}
-            onSuccess={() => setActivePage("Combos")}
-        />
-    );
-}
+        if (activePage === "AddCombo") {
+            return (
+                <AdminCombos
+                    onCancel={() => setActivePage("Combos")}
+                    onSuccess={() => setActivePage("Combos")}
+                />
+            );
+        }
 
         // Orders
         if (activePage === "Orders") {

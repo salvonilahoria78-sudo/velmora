@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import axios from "axios";
 
-const api = import.meta.env.VITE_API_URL;
 
 function PolicyList({ policyType }) {
  
@@ -29,6 +28,7 @@ const titles = {
 };
 
 const title = titles[policyType] || "Other";
+const API = import.meta.env.VITE_API_URL;
 
 // Fetch policies from backend
 const fetchPolicies = useCallback(async () => {
@@ -36,8 +36,8 @@ const fetchPolicies = useCallback(async () => {
         setLoading(true);
         setError("");
 
-        const { data } = await axios.get(API);
-
+        const { data } = await axios.get(`${API}/api/policies`);
+        console.log("Fetched policies:", data);
         const list = Array.isArray(data?.Policies)
             ? data.Policies
             : Array.isArray(data?.policies)
