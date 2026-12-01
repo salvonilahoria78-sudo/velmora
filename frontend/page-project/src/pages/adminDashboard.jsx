@@ -12,7 +12,7 @@ import AddFAQ from "./admin/adminfaq/addfaq";
 
 import ProductsPage from "./admin/adminproduct/page";
 import AddProduct from "./admin/adminproduct/addproduct";
-
+import PolicyList from "./admin/AdminPolicy/policylist";
 import DashboardOverview from "../components/admin/DashboardOverview";
 import AdminSettings from "../components/admin/AdminSettings";
 import AdminOrders from "./admin/adminorder/page";
