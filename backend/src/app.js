@@ -31,7 +31,7 @@ const app = express();
 
 // Middleware
 app.use(cors({
-        origin: ["http://localhost:5173", "https://velmora-5kyz.vercel.app"],
+        origin: ["http://localhost:5173", "https://velmora-backend-7jux.onrender.com"],
     credentials: true
 }));
 app.post(
