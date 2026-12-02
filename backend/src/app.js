@@ -33,7 +33,8 @@ const app = express();
 app.use(cors({
     origin: [
         "http://localhost:5173",
-        "https://velmora-frontend.onrender.com"
+        "https://velmora-frontend.onrender.com",
+        "https://velmora-6rf6.vercel.app"
     ],
     credentials: true
 }));
