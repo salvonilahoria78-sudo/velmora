@@ -1,7 +1,7 @@
 
 import stripe from "../config/stripe.js";
 import Order from "../models/Order.js";
-import Product from "../models/Product.js";
+import Product from "../models/product.js";
 import Coupon from "../models/coupon/Coupon.js";
 import CouponUsage from "../models/coupon/couponUsage.js";
 import User from "../models/user.js";
