@@ -17,5 +17,9 @@ router.post("/verify-email", verifyEmailOTP);
 router.post("/resend-otp", resendEmailOTP);
 router.post("/forgot-password", forgotPassword);
 router.post("/reset-password/:token", resetPassword);
+// Temporary testing route
+router.get("/test", (req, res) => {
+    res.send("User routes working successfully!");
+});
 
 export default router;
