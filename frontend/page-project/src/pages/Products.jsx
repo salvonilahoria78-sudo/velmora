@@ -131,22 +131,22 @@ function Products() {
         fetchProducts();
     }, []);
 
-  // Load cart and listen for cart updates
-useEffect(() => {
+    // Load cart and listen for cart updates
+    useEffect(() => {
 
-    fetchCart();
-
-    const handleCartUpdated = () => {
         fetchCart();
-    };
 
-    window.addEventListener("cartUpdated", handleCartUpdated);
+        const handleCartUpdated = () => {
+            fetchCart();
+        };
 
-    return () => {
-        window.removeEventListener("cartUpdated", handleCartUpdated);
-    };
+        window.addEventListener("cartUpdated", handleCartUpdated);
 
-}, []);
+        return () => {
+            window.removeEventListener("cartUpdated", handleCartUpdated);
+        };
+
+    }, []);
 
     // Fetch discounts
     useEffect(() => {
@@ -742,15 +742,15 @@ useEffect(() => {
                                         );
 
                                         return (
-                                           <article
-    key={product._id}
-    className="group overflow-hidden rounded-2xl border border-[#F0D6E5] bg-white shadow-[0_5px_22px_rgba(120,59,104,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(120,59,104,0.13)]"
->
+                                            <article
+                                                key={product._id}
+                                                className="group overflow-hidden rounded-2xl border border-[#F0D6E5] bg-white shadow-[0_5px_22px_rgba(120,59,104,0.05)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(120,59,104,0.13)]"
+                                            >
                                                 {/* Product Image */}
                                                 <div
-    onClick={() => navigate(`/product/${product._id}`)}
-    className="relative h-80 cursor-pointer overflow-hidden bg-white"
->
+                                                    onClick={() => navigate(`/product/${product._id}`)}
+                                                    className="relative h-80 cursor-pointer overflow-hidden bg-white"
+                                                >
                                                     {product.image ? (
                                                         <img
                                                             src={product.image}
@@ -762,14 +762,14 @@ useEffect(() => {
                                                             No Image
                                                         </div>
                                                     )}
-                                                    
 
-{product.isBestSeller && (
-    <span className="absolute left-3 top-5 inline-flex items-center gap-1.5 rounded-full border border-[#F5D98B] bg-gradient-to-r from-[#8C6415] via-[#D4A017] to-[#F5D98B] px-3.5 py-1.5 text-xs font-bold tracking-wide text-white shadow-lg shadow-yellow-900/20">
-        <span className="text-sm">★</span>
-        BEST SELLER
-    </span>
-)}
+
+                                                    {product.isBestSeller && (
+                                                        <span className="absolute left-3 top-5 inline-flex items-center gap-1.5 rounded-full border border-[#F5D98B] bg-gradient-to-r from-[#8C6415] via-[#D4A017] to-[#F5D98B] px-3.5 py-1.5 text-xs font-bold tracking-wide text-white shadow-lg shadow-yellow-900/20">
+                                                            <span className="text-sm">★</span>
+                                                            BEST SELLER
+                                                        </span>
+                                                    )}
 
                                                     {productDiscount && (
                                                         <span className="absolute left-3 top-3 rounded-full bg-[#783B68] px-3 py-1 text-xs font-bold text-white">
@@ -857,10 +857,10 @@ useEffect(() => {
                                                                 </>
                                                             ) : (
                                                                 <>
-                                                                   <>
-    <FaBell className="text-base" />
-    Notify Me
-</>
+                                                                    <>
+                                                                        <FaBell className="text-base" />
+                                                                        Notify Me
+                                                                    </>
                                                                 </>
                                                             )}
                                                         </button>
