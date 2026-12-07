@@ -3,7 +3,9 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 export const loginUser = async (req, res) => {
     try {
-        const { email, password } = req.body;
+       const emailValue = req.body.email?.trim().toLowerCase();
+const { password } = req.body;
+
 
         // 1. Check email and password
         if (!email || !password) {
@@ -13,7 +15,7 @@ export const loginUser = async (req, res) => {
         }
 
         // 2. Find user by email
-        const user = await User.findOne({ email });
+      const user = await User.findOne({ email: emailValue });
 
         if (!user) {
             return res.status(404).json({
