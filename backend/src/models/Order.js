@@ -84,18 +84,19 @@ const orderSchema = new mongoose.Schema(
             default: "pending"
         },
 
-        orderStatus: {
-            type: String,
-            enum: [
-                "placed",
-                "confirmed",
-                "processing",
-                "shipped",
-                "delivered",
-                "cancelled"
-            ],
-            default: "placed"
-        },
+      orderStatus: {
+    type: String,
+    enum: [
+        "pending",
+        "placed",
+        "confirmed",
+        "processing",
+        "shipped",
+        "delivered",
+        "cancelled"
+    ],
+    default: "pending"
+},
 
         paymentIntentId: {
             type: String,
@@ -112,6 +113,10 @@ const orderSchema = new mongoose.Schema(
             ref: "Coupon",
             default: null
         },
+        couponCode: {
+    type: String,
+    default: null
+},
 
         confirmationEmailSent: {
             type: Boolean,
