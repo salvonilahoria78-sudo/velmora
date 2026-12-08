@@ -12,7 +12,10 @@ import {
 const router = express.Router();
 
 router.post("/register", registerUser);
-router.post("/login", loginUser);
+router.post("/login", (req, res, next) => {
+    console.log("LOGIN ROUTE HIT");
+    next();
+}, loginUser);
 router.post("/verify-email", verifyEmailOTP);
 router.post("/resend-otp", resendEmailOTP);
 router.post("/forgot-password", forgotPassword);
