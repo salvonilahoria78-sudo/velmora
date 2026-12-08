@@ -3,14 +3,18 @@ import mongoose from "mongoose";
 
 const orderSchema = new mongoose.Schema(
     {
-        // User who placed the order
+        orderNumber: {
+            type: String,
+            unique: true,
+            required: true
+        },
+
         user: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             required: true
         },
 
-        // Ordered products
         products: [
             {
                 product: {
@@ -33,47 +37,66 @@ const orderSchema = new mongoose.Schema(
             }
         ],
 
-        // Original cart amount before discount
+        shippingAddress: {
+            fullName: String,
+            phone: String,
+            address: String,
+            city: String,
+            state: String,
+            pincode: String,
+            country: {
+                type: String,
+                default: "India"
+            }
+        },
+
         totalAmount: {
             type: Number,
             required: true,
             min: 0
         },
 
-        // Coupon details
-        couponId: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Coupon",
-            default: null
-        },
-
-        couponCode: {
-            type: String,
-            default: null
-        },
-
-        // Discount amount
         discountAmount: {
             type: Number,
-            default: 0,
-            min: 0
+            default: 0
         },
 
-        // Final amount after discount
         finalAmount: {
             type: Number,
-            required: true,
-            min: 0
+            required: true
         },
 
-        // Currency
         currency: {
             type: String,
             default: "inr",
             lowercase: true
         },
 
-        // Stripe payment details
+        paymentMethod: {
+            type: String,
+            enum: ["COD", "Stripe"],
+            required: true
+        },
+
+        paymentStatus: {
+            type: String,
+            enum: ["pending", "paid", "failed", "refunded"],
+            default: "pending"
+        },
+
+        orderStatus: {
+            type: String,
+            enum: [
+                "placed",
+                "confirmed",
+                "processing",
+                "shipped",
+                "delivered",
+                "cancelled"
+            ],
+            default: "placed"
+        },
+
         paymentIntentId: {
             type: String,
             default: null
@@ -84,35 +107,20 @@ const orderSchema = new mongoose.Schema(
             default: null
         },
 
-        // Unique order number
-        orderNumber: {
-            type: String,
-            unique: true,
-            sparse: true
+        couponId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Coupon",
+            default: null
         },
 
-        // Payment status
-        paymentStatus: {
-            type: String,
-            enum: ["pending", "paid", "failed"],
-            default: "pending"
-        },
         confirmationEmailSent: {
-    type: Boolean,
-    default: false
-},
+            type: Boolean,
+            default: false
+        },
 
-        // Order delivery status
-        orderStatus: {
-            type: String,
-            enum: [
-                "pending",
-                "processing",
-                "shipped",
-                "delivered",
-                "cancelled"
-            ],
-            default: "pending"
+        deliveredAt: {
+            type: Date,
+            default: null
         }
     },
     {
@@ -120,6 +128,8 @@ const orderSchema = new mongoose.Schema(
     }
 );
 
-const Order = mongoose.model("Order", orderSchema);
+const Order =
+    mongoose.models.Order ||
+    mongoose.model("Order", orderSchema);
 
 export default Order;

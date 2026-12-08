@@ -229,9 +229,7 @@ export const verifyCheckoutPayment = async (req, res) => {
             session.status === "complete" &&
             session.payment_status === "paid"
         ) {
-            const expectedAmount =
-                Number(order.totalAmount) -
-                Number(order.discountAmount || 0);
+            const expectedAmount = Number(order.finalAmount);
 
             if (
                 !Number.isSafeInteger(expectedAmount) ||
@@ -257,7 +255,7 @@ export const verifyCheckoutPayment = async (req, res) => {
                 {
                     $set: {
                         paymentStatus: "paid",
-                        orderStatus: "processing",
+                        orderStatus: "placed",
                         paymentIntentId:
                             typeof session.payment_intent === "string"
                                 ? session.payment_intent
@@ -308,7 +306,7 @@ export const verifyCheckoutPayment = async (req, res) => {
 
             // Update local order object
             order.paymentStatus = "paid";
-            order.orderStatus = "processing";
+            order.orderStatus = "placed";
 
             // =====================================
             // CLEAR USER CART AFTER SUCCESSFUL PAYMENT
@@ -346,8 +344,7 @@ Hi ${orderDetails.user.name},
 
 Thank you for shopping with Velmora!
 
-Your payment was successful and your order has been confirmed.
-
+Your payment was successful and your order has been placed.
 ORDER DETAILS
 ----------------------------
 
@@ -364,7 +361,7 @@ Final Amount Paid: ₹${orderDetails.finalAmount}
 
 Payment Status: Paid
 
-Order Status: Processing
+Order Status: Placed
 
 Thank you for choosing Velmora!
 
@@ -373,12 +370,15 @@ Team Velmora
 
                     await sendEmail(
                         orderDetails.user.email,
-                        "Your Velmora Order is Confirmed!",
+                        "Your Velmora Order is Placed!",
                         message
                     );
 
-                    order.confirmationEmailSent = true;
-                    await order.save();
+                  await Order.findByIdAndUpdate(order._id, {
+    $set: {
+        confirmationEmailSent: true
+    }
+});
 
                     console.log("Order confirmation email sent!");
 

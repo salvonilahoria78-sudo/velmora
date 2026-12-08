@@ -38,9 +38,9 @@ const processSuccessfulPayment = async (session) => {
         return;
     }
 
-    // Verify amount and currency
-  const stripeAmount = Number(session.amount_total);
-const orderAmount = Number(order.totalAmount);
+// Verify amount and currency
+const stripeAmount = Number(session.amount_total);
+const orderAmount = Number(order.finalAmount) * 100;
 
 const stripeCurrency = String(session.currency).toLowerCase();
 const orderCurrency = String(order.currency).toLowerCase();
@@ -67,7 +67,7 @@ if (
         {
             $set: {
                 paymentStatus: "paid",
-                orderStatus: "processing",
+                orderStatus: "placed",
 
                 paymentIntentId:
                     typeof session.payment_intent === "string"

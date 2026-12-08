@@ -5,14 +5,12 @@ import jwt from "jsonwebtoken";
 
 export const loginUser = async (req, res) => {
     
-       console.log("LOGIN CONTROLLER HIT");
     
 
     try {
         const emailValue = req.body.email?.trim().toLowerCase();
         const { password } = req.body;
         console.log("Email received:", emailValue);
-console.log("Password received:", password ? "YES" : "NO");
 
         // 1. Check email and password
         if (!emailValue || !password) {
@@ -23,7 +21,6 @@ console.log("Password received:", password ? "YES" : "NO");
 
         // 2. Find user by email
         const user = await User.findOne({ email: emailValue });
-        console.log("User found:", !!user);
 
         if (!user) {
             return res.status(404).json({

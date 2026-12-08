@@ -335,8 +335,9 @@ const createCheckoutSession = async (req, res) => {
             couponId: appliedCoupon ? appliedCoupon._id : null,
             couponCode: appliedCoupon ? appliedCoupon.couponCode : null,
             currency: "inr",
-            paymentStatus: "pending",
-            orderStatus: "pending"
+            paymentMethod: "Stripe",
+     paymentStatus: "paid",
+orderStatus: "placed"
         });
 
         // 12. Create Stripe coupon
