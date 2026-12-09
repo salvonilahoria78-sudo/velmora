@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { FaUsers, FaEye, FaEnvelope, FaShoppingBag } from "react-icons/fa";
 import { toast } from "react-toastify";
+    const api = import.meta.env.VITE_API_URL;
+
 
 function AdminCustomers() {
 

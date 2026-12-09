@@ -5,17 +5,17 @@ import { FaPlus, FaPencilAlt, FaTrash, FaQuestionCircle } from "react-icons/fa";
 import { toast } from "react-toastify";
 const api = import.meta.env.VITE_API_URL;
 
-const API = `${api}/api/faqs`;
+
 
 function AdminFAQ() {
 const [faqs, setFaqs] = useState([]);
 const [loading, setLoading] = useState(true);
 const navigate = useNavigate();
+const API = `${api}/api/faqs`;
 
 const fetchFaqs = async () => {
     try {
-        const response = await axios.get(`${API}/faqs`);
-
+const response = await axios.get(API);
         setFaqs(
             Array.isArray(response.data)
                 ? response.data
@@ -41,7 +41,13 @@ const handleDeleteFaq = async (id) => {
     if (!confirmed) return;
 
     try {
-        await axios.delete(`${API}/faqs/${id}`);
+        const token = localStorage.getItem("token");
+
+        await axios.delete(`${API}/${id}`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
 
         setFaqs((previousFaqs) =>
             previousFaqs.filter((faq) => faq._id !== id)
